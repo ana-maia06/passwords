@@ -1,57 +1,37 @@
-password = input("Please enter your password: ")
+import hashlib
 
-#check password length
-if len(password) >= 8:
-    print("Password length is valid!")
-else:
-    print("Error: Password must contain at least 8 characters.")
+while True:
+    password = input("Please enter your password: ")
 
-#check for uppercase letters in pqssword
-has_uppercase = False
+    # Check password length
+    has_valid_length = len(password) >= 8
 
-for character in password:
-    if character.isupper():
-        has_uppercase = True
+    # Initialize validation variables
+    has_uppercase = False
+    has_lowercase = False
+    has_digit = False
+    has_special = False
 
-if has_uppercase:
-    print("Password contains an uppercase letter!")
-else:
-    print("Error: Password must contain at least one uppercase letter.")
+    # Check each character
+    for character in password:
+        if character.isupper():
+            has_uppercase = True
 
-#check for lowercase letter in password
-has_lowercase = False
+        if character.islower():
+            has_lowercase = True
 
-for character in password:
-    if character.islower():
-        has_lowercase = True
+        if character.isdigit():
+            has_digit = True
 
-if has_lowercase:
-    print("Password contains a lowercase letter!")
-else:
-    print("Error: Password must contain at least ine lowercase letter.")
+        if character in "!@#$%^&*":
+            has_special = True
 
-#check for digit in password
-has_digit = False
+    # Check all requirements
+    if (has_valid_length and has_uppercase and
+        has_lowercase and has_digit and has_special):
 
-for character in password:
-    if character.isdigit():
-        has_digit = True
+        print("Password is valid!")
+        break
 
-if has_digit:
-    print("Password contains at least one digit!")
-else:
-    print("Error: Password must contain at least one digit.")
-
-#check for special character in password
-has_special = False
-
-for character in password:
-    if character in "!@#$%^&*":
-        has_special = True
-
-if has_special: 
-    print("Password contains at least one special character!")
-else:
-    print("Error: Password must contain at least one special character.")
-
-
+    else:
+        print("Invalid password! Please try again.")
