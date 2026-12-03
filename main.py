@@ -1,4 +1,5 @@
 import hashlib
+import json
 
 while True:
     password = input("Please enter your password: ")
@@ -31,6 +32,31 @@ while True:
         has_lowercase and has_digit and has_special):
 
         print("Password is valid!")
+
+    #pasword hash
+        password_hash = hashlib.sha256(password.encode()).hexdigest()
+
+        print("Password successfully hashed!")
+        print(password_hash)
+    
+    #JSON 
+        try:
+            with open("passwords.json", "r") as file:
+                data = json.load(file)
+
+                if not data:
+                    data = {"passwords": []}
+
+        except (FileNotFoundError, json.JSONDecodeError):
+            data = {"passwords": []}
+
+        data["passwords"].append(password_hash)
+
+        with open("passwords.json", "w") as file:
+            json.dump(data, file, indent=4)
+
+        print("Password saved successfully!")
+
         break
 
     else:
