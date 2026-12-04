@@ -50,10 +50,14 @@ while True:
         except (FileNotFoundError, json.JSONDecodeError):
             data = {"passwords": []}
 
-        data["passwords"].append(password_hash)
+        if password_hash in data["passwords"]:
+            print("This password already exists!")
 
-        with open("passwords.json", "w") as file:
-            json.dump(data, file, indent=4)
+        else:
+            data["passwords"].append(password_hash)
+
+            with open("passwords.json", "w") as file:
+                json.dump(data, file, indent=4)
 
         print("Password saved successfully!")
 
